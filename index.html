@@ -25,12 +25,13 @@
 :root{
 --navy:#142c46;
 --navy-light:#244762;
+--deep-navy:#081c35;
 --gold:#c6a36a;
 --cream:#faf7f0;
 --white:#ffffff;
 --text:#293746;
---muted:#687583;
---line:#dedfdc;
+--muted:#465466;
+--line:#8493a4;
 --shadow:0 10px 32px rgba(20,44,70,.09);
 }
 
@@ -121,22 +122,26 @@ z-index:2;
 top:7%;
 left:0;
 right:0;
-padding:0 12px;
+padding:0 10px;
 text-align:center;
 color:#fff;
 }
 
 .hero-heading h1{
 margin:0;
-font-size:clamp(26px,8.5vw,58px);
+font-size:clamp(32px,10.5vw,72px);
 line-height:1.35;
 font-weight:900;
-letter-spacing:-1.6px;
-text-shadow:0 3px 12px rgba(0,0,0,.5);
+letter-spacing:-1.8px;
+white-space:nowrap;
+text-shadow:
+0 2px 3px rgba(0,0,0,.85),
+0 5px 15px rgba(0,0,0,.65);
 }
 
 .hero-heading h1 span{
 color:#f0ce91;
+font-weight:900;
 }
 
 .hero-region-box{
@@ -177,13 +182,15 @@ text-align:center;
 display:inline-block;
 margin:0;
 padding-top:14px;
-border-top:1px solid rgba(240,206,145,.8);
-color:#f5d8a6;
-font-size:clamp(14px,4vw,23px);
-font-weight:800;
+border-top:2px solid rgba(240,206,145,.85);
+color:#ffe1a8;
+font-size:clamp(15px,4.2vw,24px);
+font-weight:900;
 line-height:1.6;
 letter-spacing:-.5px;
-text-shadow:0 2px 6px rgba(0,0,0,.5);
+text-shadow:
+0 2px 3px rgba(0,0,0,.9),
+0 3px 8px rgba(0,0,0,.6);
 }
 
 .section{
@@ -219,15 +226,16 @@ background:var(--gold);
 
 .section-description{
 margin:0 0 24px;
-color:var(--muted);
-font-size:14px;
-line-height:1.8;
+color:#465466;
+font-size:15px;
+font-weight:500;
+line-height:1.85;
 }
 
 .form-grid{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
-gap:18px 14px;
+gap:20px 14px;
 }
 
 .field{
@@ -240,10 +248,10 @@ grid-column:1/-1;
 
 .field-label{
 display:block;
-margin:0 0 8px;
+margin:0 0 9px;
 color:var(--navy);
-font-size:14px;
-font-weight:800;
+font-size:15px;
+font-weight:850;
 }
 
 .field input[type="text"],
@@ -253,34 +261,56 @@ font-weight:800;
 display:block;
 width:100%;
 min-width:0;
-min-height:49px;
+min-height:52px;
 padding:12px 13px;
-border:1px solid var(--line);
+border:2px solid var(--line);
 border-radius:12px;
-background:#fafbf9;
-color:var(--text);
+background:#f8fafc;
+color:#142c46;
 font-size:16px;
+font-weight:600;
 outline:none;
 transition:border-color .2s,box-shadow .2s;
+}
+
+.field select{
+padding-right:24px;
+cursor:pointer;
+}
+
+.field textarea{
+line-height:1.8;
+resize:vertical;
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus{
-border-color:var(--gold);
-box-shadow:0 0 0 3px rgba(198,163,106,.15);
+border-color:#244762;
+box-shadow:0 0 0 3px rgba(36,71,98,.15);
+background:#ffffff;
 }
 
 .field input::placeholder,
 .field textarea::placeholder{
-color:#929aa2;
+color:#465466;
 font-size:14px;
+font-weight:500;
+opacity:1;
+}
+
+.field-hint{
+margin:0 0 10px;
+font-size:14px;
+font-weight:600;
+color:#465466;
+line-height:1.7;
 }
 
 .choice-group{
 display:flex;
 flex-wrap:wrap;
-gap:8px;
+gap:9px;
 }
 
 .choice{
@@ -298,21 +328,23 @@ height:1px;
 
 .choice span{
 display:block;
-padding:10px 12px;
-border:1px solid var(--line);
+padding:11px 12px;
+border:2px solid #8493a4;
 border-radius:12px;
-background:#fafbf9;
+background:#f8fafc;
+color:#142c46;
 text-align:center;
 font-size:14px;
-font-weight:650;
+font-weight:750;
 cursor:pointer;
 transition:background .2s,border-color .2s,color .2s;
 }
 
 .choice input:checked + span{
-background:var(--navy);
-border-color:var(--navy);
-color:#fff;
+background:#081c35;
+border-color:#081c35;
+color:#ffffff;
+box-shadow:0 3px 8px rgba(8,28,53,.18);
 }
 
 .choice input:focus-visible + span{
@@ -321,19 +353,48 @@ outline-offset:2px;
 }
 
 .photo-notice{
-margin-top:20px;
-padding:17px;
-border:1px solid #e8d6b6;
+margin-top:24px;
+padding:20px;
+border:2px solid #b28a48;
 border-radius:14px;
-background:#fcf6e9;
-color:#785d32;
-font-size:14px;
-line-height:1.8;
+background:#fff7e5;
+color:#33291d;
+font-size:16px;
+font-weight:600;
+line-height:1.9;
+}
+
+.photo-notice strong{
+display:block;
+color:#503711;
+font-size:17px;
+font-weight:900;
+line-height:1.7;
+}
+
+.photo-notice p{
+margin:10px 0 0;
+color:#33291d;
+font-size:15px;
+font-weight:600;
+line-height:1.9;
+}
+
+.privacy-notice{
+margin:18px 0 0;
+padding:15px 13px;
+border-left:4px solid #8493a4;
+border-radius:5px;
+background:#f3f5f8;
+color:#293746;
+font-size:15px;
+font-weight:600;
+line-height:1.85;
 }
 
 .action-buttons{
 display:grid;
-gap:11px;
+gap:13px;
 margin-top:24px;
 }
 
@@ -342,29 +403,47 @@ display:flex;
 align-items:center;
 justify-content:center;
 width:100%;
-min-height:56px;
-padding:14px;
+min-height:60px;
+padding:15px 12px;
 border:0;
 border-radius:14px;
-font-size:16px;
-font-weight:800;
+font-size:17px;
+font-weight:900;
 text-align:center;
+line-height:1.5;
+}
+
+.action-button svg{
+flex-shrink:0;
 }
 
 .copy-button{
-background:var(--navy);
-color:#fff;
+background:#081c35;
+color:#ffffff;
+border:2px solid #081c35;
+box-shadow:0 5px 12px rgba(8,28,53,.2);
+}
+
+.copy-button:active{
+background:#030e20;
 }
 
 .kakao-button{
-background:#fee500;
-color:#231f20;
+background:#ffdc00;
+color:#171717;
+border:2px solid #e8c500;
+box-shadow:0 5px 12px rgba(170,140,0,.14);
+}
+
+.kakao-button:active{
+background:#ebc900;
 }
 
 .copy-status{
 min-height:24px;
-margin:10px 0 0;
-font-size:13px;
+margin:12px 0 0;
+font-size:14px;
+font-weight:700;
 text-align:center;
 color:#386747;
 }
@@ -446,6 +525,7 @@ font-weight:800;
 }
 
 @media(max-width:480px){
+
 .container{
 width:calc(100% - 24px);
 }
@@ -460,12 +540,13 @@ border-radius:18px;
 
 .hero-heading{
 top:7%;
-padding:0 8px;
+padding:0 6px;
 }
 
 .hero-heading h1{
-font-size:clamp(24px,8.2vw,36px);
-letter-spacing:-1.4px;
+font-size:clamp(25px,10.2vw,45px);
+letter-spacing:-1.7px;
+font-weight:900;
 }
 
 .hero-region-box{
@@ -485,7 +566,8 @@ padding:26px 8px;
 }
 
 .hero-caption p{
-font-size:clamp(13px,3.9vw,17px);
+font-size:clamp(13px,4.2vw,18px);
+font-weight:900;
 }
 
 .section-card{
@@ -494,24 +576,48 @@ border-radius:18px;
 }
 
 .form-grid{
-gap:15px 10px;
+grid-template-columns:1fr;
+gap:19px;
 }
 
 .field-label{
-font-size:13px;
+font-size:15px;
 }
 
 .choice span{
-padding:10px 8px;
-font-size:13px;
+padding:11px 8px;
+font-size:14px;
+}
+
+.photo-notice{
+padding:17px;
+}
+
+.photo-notice strong{
+font-size:17px;
+}
+
+.photo-notice p{
+font-size:15px;
+}
+
+.privacy-notice{
+font-size:15px;
+}
+
+.action-button{
+font-size:16px;
+min-height:60px;
 }
 
 .section{
 margin-top:20px;
 }
+
 }
 
 @media(min-width:768px){
+
 .hero-image{
 aspect-ratio:4/5;
 }
@@ -537,6 +643,7 @@ padding-bottom:38px;
 .section-card{
 padding:38px;
 }
+
 }
 </style>
 </head>
@@ -597,6 +704,7 @@ fetchpriority="high"
 <div class="form-grid">
 
 <div class="field">
+
 <label class="field-label" for="purchaseYear">
 01. 구입년도
 </label>
@@ -612,9 +720,11 @@ fetchpriority="high"
 <option value="2020년 이전">2020년 이전</option>
 <option value="확인 필요">잘 모르겠어요</option>
 </select>
+
 </div>
 
 <div class="field">
+
 <label class="field-label" for="region">
 02. 처분지역
 </label>
@@ -625,6 +735,7 @@ id="region"
 placeholder="예: 대구 수성구"
 required
 >
+
 </div>
 
 <div class="field full">
@@ -651,6 +762,7 @@ required
 </label>
 
 </div>
+
 </div>
 
 <div class="field full">
@@ -672,6 +784,7 @@ required
 </label>
 
 </div>
+
 </div>
 
 <div class="field full">
@@ -693,6 +806,7 @@ required
 </label>
 
 </div>
+
 </div>
 
 <div class="field full">
@@ -701,7 +815,7 @@ required
 06. 판매하실 가전제품
 </span>
 
-<p style="margin:0 0 10px;font-size:12px;color:#687583;">
+<p class="field-hint">
 여러 품목을 함께 선택하실 수 있습니다.
 </p>
 
@@ -748,16 +862,16 @@ required
 </label>
 
 <label class="choice">
-<input type="checkbox" name="product" value="식기세척기">
-<span>식기세척기</span>
-</label>
-
-<label class="choice">
 <input type="checkbox" name="product" value="기타 가전제품">
 <span>기타 가전</span>
 </label>
 
 </div>
+
+<p class="field-hint" style="margin:12px 0 0;">
+※ 안마의자, 공기청정기, 식기세척기는 매입 대상에서 제외됩니다.
+</p>
+
 </div>
 
 <div class="field full">
@@ -765,6 +879,10 @@ required
 <span class="field-label">
 07. 가전제품 브랜드
 </span>
+
+<p class="field-hint">
+여러 브랜드를 함께 선택하실 수 있습니다.
+</p>
 
 <div class="choice-group">
 
@@ -794,6 +912,7 @@ required
 </label>
 
 </div>
+
 </div>
 
 <div class="field full">
@@ -820,6 +939,7 @@ required
 </label>
 
 </div>
+
 </div>
 
 <div class="field full">
@@ -857,17 +977,51 @@ placeholder="제품별 구입년도, 모델명, 이사 날짜 등 추가로 전�
 
 <div class="photo-notice">
 
-<strong>가전제품 사진은 카카오톡으로 보내주세요.</strong>
+<strong>
 
-<p style="margin:7px 0 0;">
-판매하실 가전제품의 전체 앞모습이 잘 보이도록 사진을 찍어주세요. 작성하신 견적 내용과 함께 카카오톡 공식채널로 보내주시면 매입 가능 여부와 견적을 안내해 드립니다.
+<svg
+width="23"
+height="23"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true"
+style="vertical-align:middle;margin-right:5px;"
+>
+<path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+<circle cx="12" cy="13" r="4"/>
+</svg>
+
+가전제품 사진은 카카오톡으로 보내주세요.
+
+</strong>
+
+<p>
+판매하실 가전제품의 <b>전체 앞모습이 잘 보이도록</b> 사진을 찍어주세요.
+</p>
+
+<p>
+작성하신 견적 내용과 사진을 함께 카카오톡 공식채널로 보내주시면 매입 가능 여부와 견적을 안내해 드립니다.
 </p>
 
 </div>
 
-<p style="font-size:12px;color:#687583;margin:15px 0 0;line-height:1.8;">
-작성하신 내용은 홈페이지 서버에 저장되지 않습니다. 견적 내용을 복사하신 후 고객님께서 직접 카카오톡 상담창에 붙여넣어 보내시는 방식입니다.
+<div class="privacy-notice">
+
+<strong>견적 내용 전달 안내</strong>
+
+<p style="margin:8px 0 0;">
+작성하신 내용은 홈페이지 서버에 저장되지 않습니다.
 </p>
+
+<p style="margin:8px 0 0;">
+아래 견적 복사 버튼을 누르신 후 카카오톡 공식채널 상담창에 붙여넣어 보내주세요.
+</p>
+
+</div>
 
 <div class="action-buttons">
 
@@ -877,7 +1031,16 @@ class="action-button copy-button"
 id="copyEstimateButton"
 >
 
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="margin-right:9px;">
+<svg
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+aria-hidden="true"
+style="margin-right:9px;"
+>
 <rect x="8" y="8" width="12" height="13" rx="2"/>
 <path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>
 </svg>
@@ -893,7 +1056,14 @@ target="_blank"
 rel="noopener noreferrer"
 >
 
-<svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-right:9px;">
+<svg
+width="25"
+height="25"
+viewBox="0 0 24 24"
+fill="currentColor"
+aria-hidden="true"
+style="margin-right:9px;"
+>
 <path d="M12 3C5.9 3 1 6.7 1 11.2c0 2.9 2 5.5 5.1 7l-1.2 4.1c-.1.4.3.7.6.5l4.8-3.3c.6.1 1.1.1 1.7.1 6.1 0 11-3.7 11-8.4S18.1 3 12 3z"/>
 </svg>
 
@@ -919,47 +1089,66 @@ aria-live="polite"
 <script>
 (function(){
 
-const form = document.getElementById("estimateForm");
-const copyButton = document.getElementById("copyEstimateButton");
-const status = document.getElementById("copyStatus");
+const form=document.getElementById("estimateForm");
+const copyButton=document.getElementById("copyEstimateButton");
+const status=document.getElementById("copyStatus");
 
 form.addEventListener("submit",function(event){
 event.preventDefault();
 });
 
-const yearSelect = document.getElementById("purchaseYear");
-const currentYear = new Date().getFullYear();
+const yearSelect=document.getElementById("purchaseYear");
+const currentYear=new Date().getFullYear();
 
-yearSelect.innerHTML = '<option value="">구입년도 선택</option>';
+yearSelect.innerHTML='<option value="">구입년도 선택</option>';
 
 for(let year=currentYear;year>=currentYear-5;year--){
+
 const option=document.createElement("option");
+
 option.value=year+"년";
 option.textContent=year+"년";
+
 yearSelect.appendChild(option);
+
 }
 
 const oldOption=document.createElement("option");
+
 oldOption.value=(currentYear-6)+"년 이전";
 oldOption.textContent=(currentYear-6)+"년 이전";
+
 yearSelect.appendChild(oldOption);
 
 const unknownOption=document.createElement("option");
+
 unknownOption.value="확인 필요";
 unknownOption.textContent="잘 모르겠어요";
+
 yearSelect.appendChild(unknownOption);
 
 function getRadio(name){
-const selected=form.querySelector('input[name="'+name+'"]:checked');
+
+const selected=form.querySelector(
+'input[name="'+name+'"]:checked'
+);
+
 return selected ? selected.value : "미선택";
+
 }
 
 function getChecked(name){
+
 return Array.from(
-form.querySelectorAll('input[name="'+name+'"]:checked')
+form.querySelectorAll(
+'input[name="'+name+'"]:checked'
+)
 ).map(function(item){
+
 return item.value;
+
 }).join(", ");
+
 }
 
 function fallbackCopy(text){
@@ -980,9 +1169,13 @@ textarea.setSelectionRange(0,textarea.value.length);
 let copied=false;
 
 try{
+
 copied=document.execCommand("copy");
+
 }catch(error){
+
 copied=false;
+
 }
 
 textarea.remove();
@@ -991,9 +1184,22 @@ return copied;
 
 }
 
+function showError(message){
+
+status.style.color="#a63d32";
+status.textContent=message;
+
+}
+
 copyButton.addEventListener("click",async function(){
 
 status.textContent="";
+
+const previousManual=document.getElementById("manualCopy");
+
+if(previousManual){
+previousManual.remove();
+}
 
 if(!form.reportValidity()){
 return;
@@ -1001,45 +1207,84 @@ return;
 
 const products=getChecked("product");
 const brands=getChecked("brand");
-
-if(!products){
-status.style.color="#a63d32";
-status.textContent="판매하실 가전제품을 선택해주세요.";
-return;
-}
-
-if(!brands){
-status.style.color="#a63d32";
-status.textContent="가전제품 브랜드를 선택해주세요.";
-return;
-}
-
+const region=document.getElementById("region").value.trim();
 const phone=document.getElementById("phone").value.trim();
 const phoneDigits=phone.replace(/\D/g,"");
 
-if(!/^[0-9+\-()\s]+$/.test(phone) || phoneDigits.length<9 || phoneDigits.length>13){
-status.style.color="#a63d32";
-status.textContent="연락처를 정확하게 입력해주세요.";
+if(!region){
+
+showError("처분지역을 정확하게 입력해주세요.");
+document.getElementById("region").focus();
+
 return;
+
+}
+
+if(!products){
+
+showError("판매하실 가전제품을 선택해주세요.");
+
+return;
+
+}
+
+if(!brands){
+
+showError("가전제품 브랜드를 선택해주세요.");
+
+return;
+
+}
+
+if(
+!/^[0-9+\-()\s]+$/.test(phone) ||
+phoneDigits.length<9 ||
+phoneDigits.length>13
+){
+
+showError("연락처를 정확하게 입력해주세요.");
+document.getElementById("phone").focus();
+
+return;
+
 }
 
 const estimateText=[
+
 "[중고가전 매입 무료견적]",
+
 "",
+
 "고객님 견적 신청",
+
 "",
-"1. 구입년도: "+document.getElementById("purchaseYear").value,
-"2. 처분지역: "+document.getElementById("region").value.trim(),
+
+"1. 구입년도: "+yearSelect.value,
+
+"2. 처분지역: "+region,
+
 "3. 엘리베이터: "+getRadio("elevator"),
+
 "4. 이사: "+getRadio("moving"),
+
 "5. 신품교체: "+getRadio("replacement"),
+
 "6. 판매품목: "+products,
+
 "7. 가전제품 브랜드: "+brands,
+
 "8. 작동여부: "+getRadio("condition"),
+
 "9. 연락처: "+phone,
-"10. 추가사항: "+(document.getElementById("message").value.trim() || "없음"),
+
+"10. 추가사항: "+(
+document.getElementById("message").value.trim() || "없음"
+),
+
 "",
+
 "제품 전체 앞모습 사진은 카카오톡으로 별도 첨부합니다."
+
 ].join("\n");
 
 let copied=false;
@@ -1047,53 +1292,63 @@ let copied=false;
 try{
 
 if(navigator.clipboard && window.isSecureContext){
+
 await navigator.clipboard.writeText(estimateText);
+
 copied=true;
+
 }else{
+
 copied=fallbackCopy(estimateText);
+
 }
 
 }catch(error){
+
 copied=fallbackCopy(estimateText);
+
 }
 
 if(copied){
 
 status.style.color="#386747";
+
 status.textContent="견적 내용이 복사되었습니다. 카카오톡 상담창에 붙여넣어 주세요.";
 
 }else{
 
-status.style.color="#a63d32";
-status.textContent="자동 복사가 되지 않았습니다. 아래 내용을 직접 복사해주세요.";
+showError("자동 복사가 되지 않았습니다. 아래 내용을 직접 복사해주세요.");
 
-let manual=document.getElementById("manualCopy");
+const manual=document.createElement("textarea");
 
-if(!manual){
-manual=document.createElement("textarea");
 manual.id="manualCopy";
 manual.rows=12;
 manual.readOnly=true;
+
 manual.style.width="100%";
 manual.style.marginTop="12px";
-manual.style.padding="12px";
-manual.style.border="1px solid #dedfdc";
+manual.style.padding="14px";
+manual.style.border="2px solid #8493a4";
 manual.style.borderRadius="12px";
 manual.style.fontSize="16px";
-status.insertAdjacentElement("afterend",manual);
-}
+manual.style.color="#142c46";
+manual.style.background="#f8fafc";
 
 manual.value=estimateText;
+
+status.insertAdjacentElement("afterend",manual);
+
 manual.focus();
 manual.select();
+manual.setSelectionRange(0,manual.value.length);
 
 }
 
 });
 
 })();
-  </script>
-  <section class="section">
+</script>
+<section class="section">
 
 <div class="section-card story">
 
@@ -1125,7 +1380,9 @@ manual.select();
 저희는 이러한 고객님들의 고민을 이해하고 가전제품의 구입년도와 브랜드, 모델, 사용 상태 등을 확인하여 중고가전 매입 상담을 도와드리고 있습니다.
 </p>
 
-<h3>이사를 준비하면서 생기는 가전제품 정리 고민</h3>
+<h3>
+이사를 준비하면서 생기는 가전제품 정리 고민
+</h3>
 
 <p>
 새로운 집에 입주하면서 빌트인 가전제품을 사용하게 되거나 기존 냉장고의 크기가 새로운 주방 구조와 맞지 않는 경우가 있습니다.
@@ -1143,7 +1400,9 @@ manual.select();
 처분하실 제품의 사진과 구입년도, 이사 예정일을 함께 알려주시면 상담에 도움이 됩니다.
 </p>
 
-<h3>신품으로 교체하기 전에 확인해 보세요</h3>
+<h3>
+신품으로 교체하기 전에 확인해 보세요
+</h3>
 
 <p>
 새로운 가전제품을 구입하기로 결정하셨다면 기존에 사용하던 제품도 미리 살펴보시는 것이 좋습니다.
@@ -1161,7 +1420,9 @@ manual.select();
 새 제품이 들어오는 날짜와 기존 제품을 정리해야 하는 날짜를 미리 알려주시면 방문 일정 협의에 도움이 됩니다.
 </p>
 
-<h3>한꺼번에 정리해야 하는 살림도 상담해 보세요</h3>
+<h3>
+한꺼번에 정리해야 하는 살림도 상담해 보세요
+</h3>
 
 <p>
 부모님이 거주하시던 집을 정리하거나 두 곳의 살림을 하나로 합치면서 여러 가전제품을 동시에 처분해야 하는 경우도 있습니다.
@@ -1177,7 +1438,9 @@ manual.select();
 
 <div class="info-box">
 
-<strong>중고가전 매입 기준 안내</strong>
+<strong>
+중고가전 매입 기준 안내
+</strong>
 
 현재 연도 기준 5년 이내에 구입하신 가전제품을 대상으로 매입 상담을 진행합니다.
 
@@ -1185,11 +1448,17 @@ manual.select();
 
 <br><br>
 
-안마의자와 공기청정기는 매입 대상에서 제외됩니다.
+<strong style="color:#8b3028;">
+매입 제외 품목
+</strong>
+
+안마의자, 공기청정기, 식기세척기는 매입 대상에서 제외됩니다.
 
 </div>
 
-<h3>지역이 달라도 편리하게 사진으로 상담하세요</h3>
+<h3>
+지역이 달라도 편리하게 사진으로 상담하세요
+</h3>
 
 <p>
 가전제품을 판매하기 위해 무거운 냉장고나 세탁기를 직접 가지고 이동하실 필요는 없습니다.
@@ -1264,7 +1533,7 @@ text-align:center;
 
 </div>
 
-<p style="font-size:14px;color:#687583;">
+<p style="font-size:15px;color:#465466;font-weight:500;">
 지역별 방문 가능 일정은 제품과 현장 상황을 확인한 후 상담을 통해 안내해 드립니다.
 </p>
 
@@ -1291,7 +1560,7 @@ Q. 어떤 가전제품을 매입하나요?
 </summary>
 
 <p>
-냉장고, 김치냉장고, 세탁기, 건조기, TV, 에어컨, 의류관리기, 식기세척기 등 주요 가전제품을 대상으로 상담을 진행합니다. 구입년도와 제품 상태에 따라 매입 가능 여부가 달라집니다.
+냉장고, 김치냉장고, 세탁기, 건조기, TV, 에어컨, 스타일러 및 의류관리기 등 주요 가전제품을 대상으로 상담을 진행합니다. 구입년도와 제품 상태에 따라 매입 가능 여부가 달라집니다.
 </p>
 
 </details>
@@ -1371,11 +1640,11 @@ Q. 사진으로 받은 견적과 실제 견적이 달라질 수 있나요?
 <details>
 
 <summary>
-Q. 안마의자와 공기청정기도 매입하나요?
+Q. 매입하지 않는 가전제품도 있나요?
 </summary>
 
 <p>
-안마의자와 공기청정기는 매입 대상에서 제외하고 있습니다.
+안마의자, 공기청정기, 식기세척기는 매입 대상에서 제외하고 있습니다.
 </p>
 
 </details>
